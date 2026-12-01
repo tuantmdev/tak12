@@ -72,31 +72,23 @@ class HomepageCampaignTests(unittest.TestCase):
         self.assertNotIn("Khóa luyện đề 3 môn miễn phí năm học 2027-2028", homepage)
         self.assertNotIn("một khóa luyện đề 3 môn **miễn phí**", llms)
 
-    def test_active_november_combo_offer_is_coordinated_and_expires_fail_closed(self):
+    def test_expired_november_combo_offer_is_removed_from_public_surfaces(self):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         guide = (ROOT / "tak12-ma-giam-gia" / "index.html").read_text(encoding="utf-8")
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
-        source = (ROOT / "docs" / "november-combo-source.md").read_text(encoding="utf-8")
         official = "https://tak12.com/news/n/2530/tang-toc-cuoi-hki-giam-30-combo-hoc-tot-va-nang-cao-toan-tieng-anh"
 
-        for content, section_id in ((homepage, "homepage-november-combo"), (guide, "november-combo")):
-            self.assertIn(f'id="{section_id}"', content)
-            self.assertIn('data-dated-offer data-end-date="30/11/2026" hidden', content)
-            self.assertIn("Giảm trực tiếp 30%", content)
-            self.assertIn("Combo Học tốt &amp; Nâng cao Toán – Tiếng Anh", content)
-            self.assertIn("thời hạn 1 năm", content)
-            self.assertIn(official + "?ref=njg2odn", content)
-        self.assertIn('data-cta="homepage_november_combo_pricing" data-intent="campaign-pricing"', homepage)
-        self.assertIn('data-cta="coupon_guide_november_combo_pricing" data-intent="campaign-pricing"', guide)
-        self.assertIn('rel="sponsored noopener"', homepage)
-        self.assertIn("11/11 đến 30/11/2026", llms)
-        self.assertIn(official + "?ref=njg2odn", llms)
-        current_offer_heading = "## Ưu đãi đang có hiệu lực"
-        lop6_heading = "## Chương trình ôn thi vào lớp 6 đang được TAK12 công bố"
-        self.assertIn(current_offer_heading, llms)
-        self.assertLess(llms.index(current_offer_heading), llms.index("11/11 đến 30/11/2026"))
-        self.assertLess(llms.index("11/11 đến 30/11/2026"), llms.index(lop6_heading))
-        self.assertIn("b51eab09854fb8bfbaf02d87e370b8c88952f6700cf84945aea7b7d4f289d071", source)
+        for content in (homepage, guide, llms):
+            for marker in (
+                "november-combo",
+                "homepage_november_combo",
+                "coupon_guide_november_combo",
+                "11/11 đến 30/11/2026",
+                "Giảm trực tiếp 30%",
+                official,
+            ):
+                self.assertNotIn(marker, content)
+        self.assertNotIn("## Ưu đãi đang có hiệu lực", llms)
 
 
 if __name__ == "__main__":
