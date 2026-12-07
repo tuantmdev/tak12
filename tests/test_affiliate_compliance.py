@@ -213,7 +213,7 @@ class AffiliateComplianceTests(unittest.TestCase):
                     self.assertIn("sponsored", rel_tokens)
                     if attrs.get("target", "").lower() == "_blank":
                         self.assertIn("noopener", rel_tokens)
-        self.assertEqual(87, total_links, "Affiliate-link fixture changed; review all new links")
+        self.assertEqual(91, total_links, "Affiliate-link fixture changed; review all new links")
 
     def test_affiliate_cta_ids_are_unique_sitewide(self):
         occurrences = {}
@@ -244,6 +244,7 @@ class AffiliateComplianceTests(unittest.TestCase):
             ("tak12.com", "/news/n/2499/tang-khoa-luyen-de-vao-6-cho-hoc-vien-tak12"): {"verify-offer-terms"},
             ("tak12.com", "/news/n/2525/uu-dai-thang-10-giam-15-toan-bo-goi-tang-azvocab-va-qua-tang-cho-vao-6"): {"verify-offer-terms"},
             ("tak12.com", "/news/n/2530/tang-toc-cuoi-hki-giam-30-combo-hoc-tot-va-nang-cao-toan-tieng-anh"): {"verify-offer-terms"},
+            ("tak12.com", "/news/n/2534/uu-dai-25-goi-hoc-tot-toan-tieng-anh-lop-2-12"): {"verify-offer-terms"},
             ("tak12.com", "/info/vao-6-ntt"): {"school_exam_grade_6"},
             ("tak12.com", "/info/vao-6-cau-giay"): {"school_exam_grade_6"},
             ("tak12.com", "/info/vao-6-thanh-xuan"): {"school_exam_grade_6"},

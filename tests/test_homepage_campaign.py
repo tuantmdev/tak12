@@ -88,7 +88,32 @@ class HomepageCampaignTests(unittest.TestCase):
                 official,
             ):
                 self.assertNotIn(marker, content)
-        self.assertNotIn("## Ưu đãi đang có hiệu lực", llms)
+
+    def test_active_december_scholarship_is_coordinated_across_campaign_surfaces(self):
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        guide = (ROOT / "tak12-ma-giam-gia" / "index.html").read_text(encoding="utf-8")
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        official = "https://tak12.com/news/n/2534/uu-dai-25-goi-hoc-tot-toan-tieng-anh-lop-2-12?ref=njg2odn"
+        pricing = "https://tak12.com/info/bang-gia-hoc-tot?ref=njg2odn"
+
+        for content in (homepage, guide, llms):
+            self.assertIn("HOCTOT25", content)
+            self.assertIn("31/12/2026", content)
+            self.assertIn("25%", content)
+            self.assertIn(official, content)
+        self.assertIn('id="homepage-hoctot25"', homepage)
+        self.assertIn(
+            f'href="{pricing}" target="_blank" rel="sponsored noopener" '
+            'data-cta="homepage_hoctot25_pricing" data-intent="campaign-pricing"',
+            homepage,
+        )
+        self.assertIn('id="hoctot25"', guide)
+        self.assertIn(
+            f'href="{pricing}" target="_blank" rel="sponsored noopener" '
+            'data-cta="coupon_guide_hoctot25_pricing" data-intent="campaign-pricing"',
+            guide,
+        )
+        self.assertIn("## Ưu đãi đang có hiệu lực", llms)
 
 
 if __name__ == "__main__":
