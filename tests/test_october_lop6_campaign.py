@@ -32,7 +32,7 @@ class OctoberLop6CampaignTests(unittest.TestCase):
 
         contract = json.loads((ROOT / "sitemap-content.json").read_text())
         for url, path, expected_lastmod in [
-            ("https://tak-12.com/", pages[0], "2026-12-07"),
+            ("https://tak-12.com/", pages[0], "2026-12-11"),
             ("https://tak-12.com/tak12-on-thi-lop-6/", pages[1], "2026-11-24"),
         ]:
             self.assertEqual(expected_lastmod, contract[url]["lastmod"])

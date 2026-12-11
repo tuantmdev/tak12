@@ -103,6 +103,16 @@ class HomepageCampaignTests(unittest.TestCase):
             self.assertIn(official, content)
         self.assertIn('id="homepage-hoctot25"', homepage)
         self.assertIn(
+            'class="campaign-code-card" role="group" '
+            'aria-labelledby="homepage-hoctot25-code-label"',
+            homepage,
+        )
+        self.assertIn(
+            'class="campaign-code-label" id="homepage-hoctot25-code-label">Mã học bổng</span>',
+            homepage,
+        )
+        self.assertIn("<code>HOCTOT25</code>", homepage)
+        self.assertIn(
             f'href="{pricing}" target="_blank" rel="sponsored noopener" '
             'data-cta="homepage_hoctot25_pricing" data-intent="campaign-pricing"',
             homepage,
