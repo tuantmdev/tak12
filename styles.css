@@ -861,7 +861,8 @@ img { max-width: 100%; }
 .breadcrumb .sep { color: var(--muted-3); margin: 0 8px; }
 
 .lp-prose { max-width: 840px; margin: 0 auto; padding: 56px 32px; }
-.lp-prose > h2 {
+.lp-prose > h2,
+.lp-prose > .dated-offer-block > h2 {
   font-size: 27px; font-weight: 800; color: var(--ink);
   letter-spacing: -.5px; margin: 44px 0 14px;
 }

@@ -29,6 +29,7 @@ class ComplianceParser(HTMLParser):
         self.visible_faq_answers = []
         self.prose_h2_count = 0
         self.direct_prose_h2_count = 0
+        self.dated_offer_prose_h2_count = 0
         self._in_json_ld = False
         self._json_buffer = []
         self._position = 0
@@ -99,6 +100,13 @@ class ComplianceParser(HTMLParser):
                 self.prose_h2_count += 1
             if parent and "lp-prose" in parent["attrs"].get("class", "").split():
                 self.direct_prose_h2_count += 1
+            if (
+                parent
+                and "dated-offer-block" in parent["attrs"].get("class", "").split()
+                and len(self._stack) >= 3
+                and "lp-prose" in self._stack[-3]["attrs"].get("class", "").split()
+            ):
+                self.dated_offer_prose_h2_count += 1
 
         if is_affiliate:
             self.affiliate_links.append({"attrs": attrs, "position": self._position, "text": node["text"]})
@@ -370,13 +378,17 @@ class AffiliateComplianceTests(unittest.TestCase):
 
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".lp-prose > h2", styles)
+        self.assertIn(".lp-prose > .dated-offer-block > h2", styles)
         self.assertIn(".lp-prose > h2:first-child", styles)
         for page in HTML_PAGES:
             parser = self.parse_page(page)
             faq_schemas = [item for item in parser.json_ld if item.get("@type") == "FAQPage"]
             with self.subTest(page=page.relative_to(ROOT)):
                 self.assertEqual(1, len(faq_schemas))
-                self.assertEqual(parser.prose_h2_count, parser.direct_prose_h2_count)
+                self.assertEqual(
+                    parser.prose_h2_count,
+                    parser.direct_prose_h2_count + parser.dated_offer_prose_h2_count,
+                )
                 if page != ROOT / "index.html":
                     self.assertGreater(parser.prose_h2_count, 0)
                 visible_faq = [

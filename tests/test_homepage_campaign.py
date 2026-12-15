@@ -1,3 +1,5 @@
+import json
+import subprocess
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -124,6 +126,63 @@ class HomepageCampaignTests(unittest.TestCase):
             guide,
         )
         self.assertIn("## Ưu đãi đang có hiệu lực", llms)
+
+    def test_december_scholarship_starts_hidden_and_expires_in_vietnam_time(self):
+        for relative_path, section_id in [
+            ("index.html", "homepage-hoctot25"),
+            ("tak12-ma-giam-gia/index.html", "hoctot25"),
+        ]:
+            html = (ROOT / relative_path).read_text(encoding="utf-8")
+            tags = Tags(html).tags
+            section = next(
+                attrs for tag, attrs in tags
+                if tag == "section" and attrs.get("id") == section_id
+            )
+            self.assertIn("hidden", section)
+            self.assertIsNone(section["hidden"])
+            self.assertIsNone(section["data-dated-offer"])
+            self.assertEqual("31/12/2026", section["data-end-date"])
+
+        css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".lp-prose > .dated-offer-block > h2", css)
+
+        script = (ROOT / "script.js").read_text(encoding="utf-8")
+        start = script.index("  var MS_PER_DAY")
+        end = script.index("  function initCampaignCarousel", start)
+        countdown_source = script[start:end] + "\nthis.__attachCountdown = attachCountdown;"
+        harness = f"""
+const vm = require('vm');
+function runAt(now) {{
+  const context = {{
+    Date: class extends Date {{ constructor(...args) {{ super(...(args.length ? args : [now])); }} static now() {{ return now; }} static UTC(...args) {{ return Date.UTC(...args); }} }},
+    document: {{ addEventListener: function () {{}} }},
+    window: {{ addEventListener: function () {{}} }},
+    clearTimeout: function () {{}},
+    setTimeout: function () {{ return 1; }}
+  }};
+  vm.createContext(context);
+  vm.runInContext({json.dumps(countdown_source)}, context);
+  const classes = new Set();
+  const offer = {{
+    hidden: true,
+    getAttribute: name => name === 'data-end-date' ? '31/12/2026' : null,
+    querySelector: () => null,
+    classList: {{ add: name => classes.add(name), remove: name => classes.delete(name) }}
+  }};
+  context.__attachCountdown(offer, function () {{}});
+  return {{ hidden: offer.hidden, hasHiddenClass: classes.has('hidden') }};
+}}
+process.stdout.write(JSON.stringify({{
+  active: runAt(Date.parse('2026-12-31T16:59:59Z')),
+  expired: runAt(Date.parse('2026-12-31T17:00:00Z'))
+}}));
+"""
+        result = subprocess.run(
+            ["node", "-e", harness], capture_output=True, text=True, check=True
+        )
+        states = json.loads(result.stdout)
+        self.assertEqual({"hidden": False, "hasHiddenClass": False}, states["active"])
+        self.assertEqual({"hidden": True, "hasHiddenClass": True}, states["expired"])
 
 
 if __name__ == "__main__":
