@@ -221,7 +221,7 @@ class AffiliateComplianceTests(unittest.TestCase):
                     self.assertIn("sponsored", rel_tokens)
                     if attrs.get("target", "").lower() == "_blank":
                         self.assertIn("noopener", rel_tokens)
-        self.assertEqual(91, total_links, "Affiliate-link fixture changed; review all new links")
+        self.assertEqual(95, total_links, "Affiliate-link fixture changed; review all new links")
 
     def test_affiliate_cta_ids_are_unique_sitewide(self):
         occurrences = {}
@@ -253,10 +253,11 @@ class AffiliateComplianceTests(unittest.TestCase):
             ("tak12.com", "/news/n/2525/uu-dai-thang-10-giam-15-toan-bo-goi-tang-azvocab-va-qua-tang-cho-vao-6"): {"verify-offer-terms"},
             ("tak12.com", "/news/n/2530/tang-toc-cuoi-hki-giam-30-combo-hoc-tot-va-nang-cao-toan-tieng-anh"): {"verify-offer-terms"},
             ("tak12.com", "/news/n/2534/uu-dai-25-goi-hoc-tot-toan-tieng-anh-lop-2-12"): {"verify-offer-terms"},
+            ("tak12.com", "/news/n/2533/uu-dai-kep-on-thi-vao-10-giam-ngay-25--tang-them-goi-on-thi-vao-10-mon-anh"): {"verify-offer-terms"},
             ("tak12.com", "/info/vao-6-ntt"): {"school_exam_grade_6"},
             ("tak12.com", "/info/vao-6-cau-giay"): {"school_exam_grade_6"},
             ("tak12.com", "/info/vao-6-thanh-xuan"): {"school_exam_grade_6"},
-            ("tak12.com", "/info/bang-gia-vao-10"): {"exam_grade_10"},
+            ("tak12.com", "/info/bang-gia-vao-10"): {"exam_grade_10", "campaign-pricing"},
             ("tak12.com", "/info/bang-gia-vao-dh"): {"exam_university"},
             ("tak12.com", "/info/dgnl-tieng-anh-toan-dau-nam"): {"free_assessment"},
             ("tak12.com", "/news/n/2454/thu-thach-45-ngay-thi-dua-he-hoc-chat-nhan-qua-that"): {

@@ -127,10 +127,49 @@ class HomepageCampaignTests(unittest.TestCase):
         )
         self.assertIn("## Ưu đãi đang có hiệu lực", llms)
 
+    def test_active_grade10_december_offer_is_coordinated_across_campaign_surfaces(self):
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        guide = (ROOT / "tak12-ma-giam-gia" / "index.html").read_text(encoding="utf-8")
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        keyword_map = (ROOT / "docs" / "keyword-map.md").read_text(encoding="utf-8")
+        official = (
+            "https://tak12.com/news/n/2533/"
+            "uu-dai-kep-on-thi-vao-10-giam-ngay-25--tang-them-goi-on-thi-vao-10-mon-anh"
+            "?ref=njg2odn"
+        )
+        pricing = "https://tak12.com/info/bang-gia-vao-10?ref=njg2odn"
+
+        for content in (homepage, guide, llms):
+            self.assertIn("V10.25", content)
+            self.assertIn("31/12/2026", content)
+            self.assertIn("25%", content)
+            self.assertIn(official, content)
+        self.assertIn('id="homepage-v10-25"', homepage)
+        self.assertIn(
+            '<h2 class="campaign-title" id="v10-25-title">'
+            'Giảm 25% gói Ôn thi vào 10; tặng môn Anh khi mua Toán hoặc Anh chuyên</h2>',
+            homepage,
+        )
+        self.assertIn(
+            f'href="{pricing}" target="_blank" rel="sponsored noopener" '
+            'data-cta="homepage_v10_25_pricing" data-intent="campaign-pricing"',
+            homepage,
+        )
+        self.assertIn('id="v10-25"', guide)
+        self.assertIn(
+            f'href="{pricing}" target="_blank" rel="sponsored noopener" '
+            'data-cta="coupon_guide_v10_25_pricing" data-intent="campaign-pricing"',
+            guide,
+        )
+        self.assertIn("mã học bổng V10.25", keyword_map)
+        self.assertIn("tak12-ma-giam-gia", keyword_map)
+
     def test_december_scholarship_starts_hidden_and_expires_in_vietnam_time(self):
         for relative_path, section_id in [
             ("index.html", "homepage-hoctot25"),
+            ("index.html", "homepage-v10-25"),
             ("tak12-ma-giam-gia/index.html", "hoctot25"),
+            ("tak12-ma-giam-gia/index.html", "v10-25"),
         ]:
             html = (ROOT / relative_path).read_text(encoding="utf-8")
             tags = Tags(html).tags

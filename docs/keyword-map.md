@@ -9,6 +9,7 @@
 - URL: https://tak-12.com/tak12-ma-giam-gia/
 - Primary commercial intent: mã giảm giá TAK12, mã học bổng TAK12, FREE và PRO, cách nhập mã TAK12.
 - Keep the detailed redemption guide here; homepage is a short discovery/conversion surface, not a duplicate guide.
+- The guide also owns the current commercial query for **mã học bổng V10.25** and its redemption conditions; the homepage only provides a concise path into this section.
 
 ## Current grade-6 campaign ownership
 - URL: https://tak-12.com/tak12-on-thi-lop-6/
