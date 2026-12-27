@@ -16,6 +16,11 @@
 - Primary campaign intent: khóa luyện đề vào 6, luyện đề 3 môn vào lớp 6, điều kiện tham gia khóa luyện đề TAK12.
 - Keep full eligibility and official-source context on the grade-6 pillar. The homepage carries only a concise discovery block and routes readers to the pillar or current provider package page.
 
+## Current THPT/ĐGNL + IELTS campaign ownership
+- URL: https://tak-12.com/tak12-on-thi-tot-nghiep-thpt/
+- Primary campaign intent: ưu đãi ôn thi Tiếng Anh THPT, ĐGNL tặng IELTS, điều kiện gói IELTS tặng kèm.
+- Keep full eligibility and official-source context on the THPT/ĐGNL pillar. The homepage carries only a concise discovery block and routes readers to the pillar or current provider package page.
+
 ## Editorial boundary
 - The homepage keeps broad TAK12 evaluation and program-selection intent.
 - The commercial guide owns current discount-code, scholarship-code, FREE and paid-package checks without retaining expired campaigns.

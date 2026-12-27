@@ -164,12 +164,50 @@ class HomepageCampaignTests(unittest.TestCase):
         self.assertIn("mã học bổng V10.25", keyword_map)
         self.assertIn("tak12-ma-giam-gia", keyword_map)
 
+    def test_active_thpt_ielts_bundle_is_coordinated_across_campaign_surfaces(self):
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        detail = (ROOT / "tak12-on-thi-tot-nghiep-thpt" / "index.html").read_text(encoding="utf-8")
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        keyword_map = (ROOT / "docs" / "keyword-map.md").read_text(encoding="utf-8")
+        official = "https://tak12.com/news/n/2540?ref=njg2odn"
+        pricing = "https://tak12.com/info/bang-gia-vao-dh?ref=njg2odn"
+
+        for content in (homepage, detail, llms):
+            self.assertIn("IELTS Foundation", content)
+            self.assertIn("IELTS Test Prep", content)
+            self.assertIn("31/12/2026", content)
+            self.assertIn(official, content)
+        self.assertIn('id="homepage-thpt-ielts-bundle"', homepage)
+        bundle = homepage.split('id="homepage-thpt-ielts-bundle"', 1)[1].split('</section>', 1)[0]
+        self.assertIn("từ 10/12 đến hết 31/12/2026", bundle)
+        heading = "## THPT/ĐGNL + IELTS (10–31/12/2026, giờ Việt Nam)"
+        self.assertIn(heading, llms)
+        before, dated = llms.split(heading, 1)
+        self.assertNotIn(official, before)
+        self.assertIn(official, dated.split("## ", 1)[0])
+        self.assertIn("Không áp dụng cho giao dịch từ 01/01/2027", dated)
+        self.assertIn(
+            f'href="{pricing}" target="_blank" rel="sponsored noopener" '
+            'data-cta="homepage_thpt_ielts_bundle_pricing" data-intent="thpt-ielts-pricing"',
+            homepage,
+        )
+        self.assertIn('href="/tak12-on-thi-tot-nghiep-thpt/#thpt-ielts-bundle"', homepage)
+        self.assertIn('id="thpt-ielts-bundle"', detail)
+        self.assertIn(
+            f'href="{pricing}" target="_blank" rel="sponsored noopener" '
+            'data-cta="thpt_ielts_bundle_pricing" data-intent="thpt-ielts-pricing"',
+            detail,
+        )
+        self.assertIn("THPT/ĐGNL + IELTS", keyword_map)
+
     def test_december_scholarship_starts_hidden_and_expires_in_vietnam_time(self):
         for relative_path, section_id in [
             ("index.html", "homepage-hoctot25"),
             ("index.html", "homepage-v10-25"),
+            ("index.html", "homepage-thpt-ielts-bundle"),
             ("tak12-ma-giam-gia/index.html", "hoctot25"),
             ("tak12-ma-giam-gia/index.html", "v10-25"),
+            ("tak12-on-thi-tot-nghiep-thpt/index.html", "thpt-ielts-bundle"),
         ]:
             html = (ROOT / relative_path).read_text(encoding="utf-8")
             tags = Tags(html).tags
