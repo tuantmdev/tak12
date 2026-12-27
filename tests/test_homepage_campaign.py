@@ -178,16 +178,24 @@ class HomepageCampaignTests(unittest.TestCase):
             self.assertIn("31/12/2026", content)
             self.assertIn(official, content)
         self.assertIn('id="homepage-thpt-ielts-bundle"', homepage)
+        bundle = homepage.split('id="homepage-thpt-ielts-bundle"', 1)[1].split('</section>', 1)[0]
+        self.assertIn("từ 10/12 đến hết 31/12/2026", bundle)
+        heading = "## THPT/ĐGNL + IELTS (10–31/12/2026, giờ Việt Nam)"
+        self.assertIn(heading, llms)
+        before, dated = llms.split(heading, 1)
+        self.assertNotIn(official, before)
+        self.assertIn(official, dated.split("## ", 1)[0])
+        self.assertIn("Không áp dụng cho giao dịch từ 01/01/2027", dated)
         self.assertIn(
             f'href="{pricing}" target="_blank" rel="sponsored noopener" '
-            'data-cta="homepage_thpt_ielts_bundle_pricing" data-intent="campaign-pricing"',
+            'data-cta="homepage_thpt_ielts_bundle_pricing" data-intent="thpt-ielts-pricing"',
             homepage,
         )
         self.assertIn('href="/tak12-on-thi-tot-nghiep-thpt/#thpt-ielts-bundle"', homepage)
         self.assertIn('id="thpt-ielts-bundle"', detail)
         self.assertIn(
             f'href="{pricing}" target="_blank" rel="sponsored noopener" '
-            'data-cta="thpt_ielts_bundle_pricing" data-intent="campaign-pricing"',
+            'data-cta="thpt_ielts_bundle_pricing" data-intent="thpt-ielts-pricing"',
             detail,
         )
         self.assertIn("THPT/ĐGNL + IELTS", keyword_map)

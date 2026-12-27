@@ -51,6 +51,8 @@
     "homepage_footer_provider",
     "homepage_free_assessment",
     "homepage_lop6_luyen_de_pricing",
+    "homepage_thpt_ielts_bundle_pricing",
+    "homepage_thpt_ielts_bundle_source",
     "ielts_coupon_free_account",
     "ielts_footer_provider",
     "ielts_hero_cta",
@@ -98,6 +100,8 @@
     "thanh_xuan_hero_school_course",
     "thpt_footer_provider",
     "thpt_hero_cta",
+    "thpt_ielts_bundle_pricing",
+    "thpt_ielts_bundle_source",
     "thpt_nav_free_account",
     "thpt_pricing",
     "thpt_top_banner_free_account",
@@ -121,6 +125,8 @@
     "school_support",
     "start-free-trial",
     "test-learning-fit",
+    "thpt-ielts-pricing",
+    "thpt-ielts-terms",
     "verify-current-price-and-access",
     "visit-provider"
   ]
