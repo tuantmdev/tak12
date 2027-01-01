@@ -91,14 +91,21 @@ class HomepageCampaignTests(unittest.TestCase):
             ):
                 self.assertNotIn(marker, content)
 
-    def test_active_december_scholarship_is_coordinated_across_campaign_surfaces(self):
+    def test_static_llms_routes_readers_to_expiry_controlled_offer_guide(self):
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        guide_url = "https://tak-12.com/tak12-ma-giam-gia/"
+        self.assertIn(f"[Xem hướng dẫn kiểm tra ưu đãi TAK12]({guide_url})", llms)
+        for stale_marker in ("Ưu đãi đang có hiệu lực", "HOCTOT25", "V10.25", "31/12/2026"):
+            with self.subTest(marker=stale_marker):
+                self.assertNotIn(stale_marker, llms)
+
+    def test_december_scholarship_is_coordinated_across_rendered_pages(self):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         guide = (ROOT / "tak12-ma-giam-gia" / "index.html").read_text(encoding="utf-8")
-        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
         official = "https://tak12.com/news/n/2534/uu-dai-25-goi-hoc-tot-toan-tieng-anh-lop-2-12?ref=njg2odn"
         pricing = "https://tak12.com/info/bang-gia-hoc-tot?ref=njg2odn"
 
-        for content in (homepage, guide, llms):
+        for content in (homepage, guide):
             self.assertIn("HOCTOT25", content)
             self.assertIn("31/12/2026", content)
             self.assertIn("25%", content)
@@ -125,12 +132,10 @@ class HomepageCampaignTests(unittest.TestCase):
             'data-cta="coupon_guide_hoctot25_pricing" data-intent="campaign-pricing"',
             guide,
         )
-        self.assertIn("## Ưu đãi đang có hiệu lực", llms)
 
-    def test_active_grade10_december_offer_is_coordinated_across_campaign_surfaces(self):
+    def test_grade10_december_offer_is_coordinated_across_rendered_pages(self):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         guide = (ROOT / "tak12-ma-giam-gia" / "index.html").read_text(encoding="utf-8")
-        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
         keyword_map = (ROOT / "docs" / "keyword-map.md").read_text(encoding="utf-8")
         official = (
             "https://tak12.com/news/n/2533/"
@@ -139,7 +144,7 @@ class HomepageCampaignTests(unittest.TestCase):
         )
         pricing = "https://tak12.com/info/bang-gia-vao-10?ref=njg2odn"
 
-        for content in (homepage, guide, llms):
+        for content in (homepage, guide):
             self.assertIn("V10.25", content)
             self.assertIn("31/12/2026", content)
             self.assertIn("25%", content)
